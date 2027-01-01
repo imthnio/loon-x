@@ -48,6 +48,7 @@ const mitmhub = parsePlugin('Plugins/X-NoAds-App-Mitmhub.lpx');
 ok('R1 三个插件元数据与 source 哈希正确', () => {
   for (const [plugin, file] of [[main, 'X-NoAds.lpx'], [legacy, 'X-NoAds-Legacy.lpx'], [app, 'X-NoAds-App.lpx']]) {
     assert.ok(plugin.meta.name && plugin.meta.desc && plugin.meta.author, file + ' 元数据不全');
+    assert.strictEqual(plugin.meta.icon, 'https://x.com/apple-touch-icon.png', file + ' 图标不是 X 官方图标');
     const url = 'https://raw.githubusercontent.com/imthnio/loon-x/main/Plugins/' + file;
     const hash = crypto.createHash('sha256').update(url).digest('hex');
     assert.strictEqual(plugin.meta.source, hash, file + ' #!source 与导入 URL 哈希不一致');
@@ -106,6 +107,7 @@ ok('R1 mitmhub 分流版：规则指向 mitmhub 节点且 Loon 不做 MitM', () 
   for (const d of ['api.x.com', 'api.twitter.com', 'x.com', 'twitter.com']) {
     assert.ok(rules.includes('DOMAIN,' + d + ',mitmhub'), '缺分流规则 ' + d);
   }
+  assert.strictEqual(mitmhub.meta.icon, 'https://x.com/apple-touch-icon.png');
   assert.ok(!mitmhub.sections.Mitm, 'mitmhub 版不应含 [Mitm] 段，避免双重解密');
   assert.ok(!mitmhub.sections.Script, 'mitmhub 版不应含 [Script] 段，过滤在 mitmhub 侧');
   const quicAt = rules.indexOf('PROTOCOL,QUIC');
