@@ -32,14 +32,14 @@ AND,((DOMAIN-SUFFIX,twitter.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST
 
 [Rewrite]
 
-^https:\/\/(?:mobile\.)?(?:x|twitter)\.com\/i\/api\/1\.1\/promoted_content\/ reject-dict
+^https:\/\/(?:mobile\.)?(?:x|twitter)\.com(?::443)?\/i\/api\/1\.1\/promoted_content(?:[./?]|$) reject-dict
 
 
 [Script]
 
-http-response ^https:\/\/(?:mobile\.)?(?:x|twitter)\.com\/i\/api\/(?:graphql|2\/timeline)\/ script-path=https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js,tag=X去广告,requires-body=true,timeout=10,enable=true
+http-response ^https:\/\/(?:mobile\.)?(?:x|twitter)\.com(?::443)?\/i\/api\/(?:graphql|2\/timeline)\/ script-path=https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js,tag=X去广告,requires-body=true,timeout=10,enable=true
 
 
 [Mitm]
 
-hostname = x.com, twitter.com, mobile.twitter.com
+hostname = x.com, twitter.com, mobile.twitter.com, mobile.x.com

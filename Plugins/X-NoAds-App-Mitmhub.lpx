@@ -1,0 +1,44 @@
+#!name = X 去广告（App · mitmhub 分流版）
+
+#!desc = 原生 X App 去广告：Loon 只做分流，把 X 域名转给局域网/Tailscale 里的 mitmhub（CVE 免 CA 模式）解密过滤。启用前必须先在 Loon 主配置添加名为 mitmhub 的 http 节点指向 mitmhub 代理端口，并确保 Loon 未对 x.com/twitter.com 做 MitM。仅未修复 CVE-2026-114015 的系统有效。不要与 X-NoAds.lpx、X-NoAds-App.lpx 同时启用。
+
+#!author = imthnio
+
+#!homepage = https://github.com/imthnio/loon-x
+
+#!source = b5cbf9cb8c287887f260517e606a74a5f07d579147872efcc61aae74349c4069
+
+#!type = normal
+
+#!system = iOS,iPadOS,macOS
+
+#!loon_version = 3.5.1(983)
+
+#!date = 2027-01-02
+
+#!tag = X,Twitter,去广告,mitmhub
+
+
+[Rule]
+
+DOMAIN,ads.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads-api.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads.x.com,REJECT-NO-DROP
+
+AND,((DOMAIN-SUFFIX,x.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+AND,((DOMAIN-SUFFIX,twitter.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+DOMAIN,api.x.com,mitmhub
+
+DOMAIN,api.twitter.com,mitmhub
+
+DOMAIN,x.com,mitmhub
+
+DOMAIN,twitter.com,mitmhub
+
+DOMAIN,mobile.twitter.com,mitmhub
+
+DOMAIN,mobile.x.com,mitmhub

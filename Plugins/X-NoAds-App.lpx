@@ -34,14 +34,14 @@ AND,((DOMAIN-SUFFIX,twitter.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST
 
 [Rewrite]
 
-request if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com\/(?:i\/api\/)?1\.1\/promoted_content\// then reject_dict(200)
+request if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com(?::443)?\/(?:i\/api\/)?1\.1\/promoted_content(?:[./?]|$)/ then reject_dict(200)
 
 
 [Script]
 
-response if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com\/(?:i\/api\/)?(?:graphql|2\/timeline)\// then script("https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js") with requires_body=true, timeout=10, tag="X 去广告（App 实验版）"
+response if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com(?::443)?\/(?:i\/api\/)?(?:graphql|2\/timeline)\// then script("https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js") with requires_body=true, timeout=10, tag="X 去广告（App 实验版）"
 
 
 [Mitm]
 
-hostname = x.com, api.x.com, twitter.com, api.twitter.com, mobile.twitter.com
+hostname = x.com, api.x.com, twitter.com, api.twitter.com, mobile.twitter.com, mobile.x.com
