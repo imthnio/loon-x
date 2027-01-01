@@ -1,0 +1,45 @@
+#!name = X 去广告（旧版 Loon 兼容）
+
+#!desc = 删除 X 网页版时间线中的推广推文、推广账号与推广趋势，拦截广告上报。适用于 Loon 3.5.1(982) 及更早版本的旧版插件语法。需开启复写、脚本与 MitM 并信任 Loon 证书。原生 X App 因证书固定无法解密，请使用 Safari 网页版或添加到主屏幕的网页 App。
+
+#!author = imthnio
+
+#!homepage = https://github.com/imthnio/loon-x
+
+#!source = a64184621086bce37ba5106a4f6c2445b5a913a4c09cb07970b8a01a2f5a4de0
+
+#!type = normal
+
+#!system = iOS,iPadOS,macOS
+
+#!date = 2027-01-02
+
+#!tag = X,Twitter,去广告
+
+
+[Rule]
+
+DOMAIN,ads.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads-api.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads.x.com,REJECT-NO-DROP
+
+AND,((DOMAIN-SUFFIX,x.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+AND,((DOMAIN-SUFFIX,twitter.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+
+[Rewrite]
+
+^https:\/\/(?:mobile\.)?(?:x|twitter)\.com\/i\/api\/1\.1\/promoted_content\/ reject-dict
+
+
+[Script]
+
+http-response ^https:\/\/(?:mobile\.)?(?:x|twitter)\.com\/i\/api\/(?:graphql|2\/timeline)\/ script-path=https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js,tag=X去广告,requires-body=true,timeout=10,enable=true
+
+
+[Mitm]
+
+hostname = x.com, twitter.com, mobile.twitter.com

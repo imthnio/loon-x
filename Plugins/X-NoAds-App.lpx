@@ -1,0 +1,47 @@
+#!name = X 去广告（App 实验版）
+
+#!desc = 实验版：在网页版基础上额外 MitM api.x.com 与 api.twitter.com，供有 CVE-2026-114015 证书注入等特殊环境、或想自行测试原生 X App 的用户使用。普通环境下原生 App 证书固定会拒绝 Loon 证书，可能刷不出时间线，出现异常请立即停用本版并改用 X-NoAds.lpx。不要与 X-NoAds.lpx 同时启用。
+
+#!author = imthnio
+
+#!homepage = https://github.com/imthnio/loon-x
+
+#!source = f7da43d8d0484f4e8aecf70e8107115dbc9f6270083e385c83f38b1cf6949910
+
+#!type = normal
+
+#!system = iOS,iPadOS,macOS
+
+#!loon_version = 3.5.1(983)
+
+#!date = 2027-01-02
+
+#!tag = X,Twitter,去广告,实验
+
+
+[Rule]
+
+DOMAIN,ads.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads-api.twitter.com,REJECT-NO-DROP
+
+DOMAIN,ads.x.com,REJECT-NO-DROP
+
+AND,((DOMAIN-SUFFIX,x.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+AND,((DOMAIN-SUFFIX,twitter.com),(OR,((PROTOCOL,QUIC),(AND,((PROTOCOL,UDP),(DEST-PORT,443)))))),REJECT
+
+
+[Rewrite]
+
+request if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com\/(?:i\/api\/)?1\.1\/promoted_content\// then reject_dict(200)
+
+
+[Script]
+
+response if ${url} ~= /^https:\/\/(?:(?:api|mobile)\.)?(?:x|twitter)\.com\/(?:i\/api\/)?(?:graphql|2\/timeline)\// then script("https://raw.githubusercontent.com/imthnio/loon-x/main/Scripts/x-noads.js") with requires_body=true, timeout=10, tag="X 去广告（App 实验版）"
+
+
+[Mitm]
+
+hostname = x.com, api.x.com, twitter.com, api.twitter.com, mobile.twitter.com
